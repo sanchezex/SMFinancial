@@ -1,0 +1,72 @@
+{
+  "name": "smfinancial",
+  "version": "1.0.0",
+  "description": "SMFinancial - Business Management System (Offline Desktop Version)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder --win",
+    "build:all": "electron-builder --win --mac --linux"
+  },
+  "keywords": [
+    "business",
+    "management",
+    "accounting",
+    "property",
+    "desktop"
+  ],
+  "author": "SMFinancial",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.2.2",
+    "electron-log": "^5.0.1",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "exceljs": "^4.4.0",
+    "pdfmake": "^0.2.9",
+    "json2csv": "^6.0.0-alpha.2"
+  },
+  "build": {
+    "appId": "com.smfinancial.app",
+    "productName": "SMFinancial",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "SMFinancial/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "SMFinancial/icons/icon-512x512.svg"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": ["dmg"],
+      "icon": "SMFinancial/icons/icon-512x512.svg"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "icon": "SMFinancial/icons/icon-512x512.svg"
+    }
+  }
+}
+

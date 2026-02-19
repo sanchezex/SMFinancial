@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMFinancial - Business Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="description" content="SMFinancial - Comprehensive business management and financial software suite">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="SMFinancial">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+</head>
+<body>
+    <!-- Floating Install Button - Always visible for easy installation -->
+    <button class="floating-install-btn" id="floatingInstallBtn" onclick="handleInstallClick()">
+        <i class="fas fa-download"></i>
+        <span>Install App</span>
+    </button>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-building-columns"></i>
+                    <span>SMFinancial</span>
+                </div>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Dashboard</div>
+                    <a href="#" class="nav-item active" data-module="dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Financial & Back-Office</div>
+                    <a href="#" class="nav-item" data-module="financial-accounts">
+                        <i class="fas fa-wallet"></i>
+                        <span>Financial Accounts</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="sacco">
+                        <i class="fas fa-university"></i>
+                        <span>SACCO</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="billing">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Billing & Accounting</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="inventory">
+                        <i class="fas fa-boxes-stacked"></i>
+                        <span>Inventory</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="procurement">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Procurement</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Property & Asset</div>
+                    <a href="#" class="nav-item" data-module="property-management">
+                        <i class="fas fa-building"></i>
+                        <span>Property Management</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="property-letting">
+                        <i class="fas fa-home"></i>
+                        <span>Property Letting</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="vacation-rental">
+                        <i class="fas fa-hotel"></i>
+                        <span>Vacation Rental</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="property-sales">
+                        <i class="fas fa-sign-hanging"></i>
+                        <span>Property Sales</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="facility-management">
+                        <i class="fas fa-tools"></i>
+                        <span>Facility Management</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="construction">
+                        <i class="fas fa-hard-hat"></i>
+                        <span>Construction</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="asset-valuation">
+                        <i class="fas fa-landmark"></i>
+                        <span>Asset Valuation</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Business Operations</div>
+                    <a href="#" class="nav-item" data-module="crm">
+                        <i class="fas fa-users"></i>
+                        <span>CRM</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="hr-payroll">
+                        <i class="fas fa-users-cog"></i>
+                        <span>HR & Payroll</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="documents">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Documents</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="commissions">
+                        <i class="fas fa-percentage"></i>
+                        <span>Sales Commissions</span>
+                    </a>
+                    <a href="#" class="nav-item" data-module="incidents">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Incident & Legal</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Reports</div>
+                    <a href="#" class="nav-item" data-module="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <a href="#" class="nav-item" data-module="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+<div class="header-left">
+                    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search modules, reports, tenants...">
+                    </div>
+                    <div class="currency-selector">
+                        <i class="fas fa-coins"></i>
+                        <select id="currencySelect" onchange="changeCurrency()">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="KES">KES (KSh)</option>
+                            <option value="NGN">NGN (₦)</option>
+                            <option value="ZAR">ZAR (R)</option>
+                            <option value="GHS">GHS (₵)</option>
+                            <option value="INR">INR (₹)</option>
+                            <option value="JPY">JPY (¥)</option>
+                            <option value="CNY">CNY (¥)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn install-btn" id="installBtn" onclick="installApp()" style="display: none;">
+                        <i class="fas fa-download"></i> Install App
+                    </button>
+                    <button class="header-btn" onclick="showNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </button>
+                    <button class="header-btn" onclick="showMessages()">
+                        <i class="fas fa-envelope"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="header-btn">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                    <div class="user-profile" onclick="toggleUserMenu()">
+                        <div class="user-avatar">SA</div>
+                        <span class="user-name">System Admin</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <div class="content-area" id="content-area">
+                <!-- Dashboard Module (Default) -->
+                <div class="module active" id="module-dashboard">
+                    <div class="module-header">
+                        <h1>Dashboard</h1>
+                        <div class="module-actions">
+                            <button class="btn btn-primary" onclick="refreshDashboard()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportDashboard()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Dashboard Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #4f46e5;">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Revenue</span>
+                                <span class="stat-value">$2,450,000</span>
+                                <span class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> 12.5%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #10b981;">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Properties</span>
+                                <span class="stat-value">156</span>
+                                <span class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> 8.2%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #f59e0b;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Tenants</span>
+                                <span class="stat-value">1,245</span>
+                                <span class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> 5.3%
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #ef4444;">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Pending Invoices</span>
+                                <span class="stat-value">89</span>
+                                <span class="stat-change negative">
+                                    <i class="fas fa-arrow-up"></i> 3.1%
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Row -->
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Revenue Overview</h3>
+                                <select>
+                                    <option>This Year</option>
+                                    <option>Last Year</option>
+                                    <option>Last 2 Years</option>
+                                </select>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Property Occupancy</h3>
+                                <select>
+                                    <option>This Month</option>
+                                    <option>Last Month</option>
+                                    <option>This Year</option>
+                                </select>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="occupancyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Transactions -->
+                    <div class="recent-section">
+                        <div class="section-card">
+                            <div class="section-header">
+                                <h3>Recent Transactions</h3>
+                                <a href="#" onclick="showModule('financial-accounts')">View All</a>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2024-01-15</td>
+                                        <td>Rent Payment - Property #101</td>
+                                        <td>Rent</td>
+                                        <td>$2,500.00</td>
+                                        <td><span class="status completed">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-14</td>
+                                        <td>Maintenance - Building A</td>
+                                        <td>Expenses</td>
+                                        <td>$450.00</td>
+                                        <td><span class="status completed">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-14</td>
+                                        <td>Invoice #INV-2024-0156</td>
+                                        <td>Invoice</td>
+                                        <td>$1,200.00</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-13</td>
+                                        <td>Property Management Fee</td>
+                                        <td>Fee</td>
+                                        <td>$350.00</td>
+                                        <td><span class="status completed">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2024-01-12</td>
+                                        <td>Utility Payment - Office</td>
+                                        <td>Expenses</td>
+                                        <td>$280.00</td>
+                                        <td><span class="status completed">Completed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="section-card">
+                            <div class="section-header">
+                                <h3>Upcoming Rent Due</h3>
+                                <a href="#" onclick="showModule('property-management')">View All</a>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tenant</th>
+                                        <th>Property</th>
+                                        <th>Amount Due</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Smith</td>
+                                        <td>Unit 204 - Downtown</td>
+                                        <td>$1,800.00</td>
+                                        <td>2024-01-20</td>
+                                        <td><span class="status pending">Due Soon</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sarah Johnson</td>
+                                        <td>Villa #12 - Hillside</td>
+                                        <td>$3,200.00</td>
+                                        <td>2024-01-22</td>
+                                        <td><span class="status pending">Due Soon</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mike Williams</td>
+                                        <td>Office 501 - Business Park</td>
+                                        <td>$5,500.00</td>
+                                        <td>2024-01-25</td>
+                                        <td><span class="status upcoming">Upcoming</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Financial Accounts Module -->
+                <div class="module" id="module-financial-accounts">
+                    <div class="module-header">
+                        <h1>Financial Accounts</h1>
+                        <div class="module-actions">
+                            <button class="btn btn-primary" onclick="openModal('addTransaction')">
+                                <i class="fas fa-plus"></i> Add Transaction
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-tabs">
+                        <button class="tab active" data-tab="gl-accounts">GL Accounts</button>
+                        <button class="tab" data-tab="cashbook">Cashbook</button>
+                        <button class="tab" data-tab="revenue">Revenue Items</button>
+                        <button class="tab" data-tab="expenses">Expense Items</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab-gl-accounts">
+                        <div class="filter-bar">
+                            <select>
+                                <option>All Accounts</option>
+                                <option>Asset</option>
+                                <option>Liability</option>
+                                <option>Equity</option>
+                                <option>Revenue</option>
+                                <option>Expense</option>
+                            </select>
+                            <input type="text" placeholder="Search accounts...">
+                            <button class="btn btn-primary">Search</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Account Code</th>
+                                    <th>Account Name</th>
+                                    <th>Type</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1000</td>
+                                    <td>Cash at Bank</td>
+                                    <td>Asset</td>
+                                    <td>$125,000.00</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1100</td>
+                                    <td>Accounts Receivable</td>
+                                    <td>Asset</td>
+                                    <td>$45,000.00</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2000</td>
+                                    <td>Accounts Payable</td>
+                                    <td>Liability</td>
+                                    <td>$15,000.00</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4000</td>
+                                    <td>Rent Revenue</td>
+                                    <td>Revenue</td>
+                                    <td>$850,000.00</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5000</td>
+                                    <td>Salaries Expense</td>
+                                    <td>Expense</td>
+                                    <td>$320,000.00</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-cashbook">
+                        <div class="filter-bar">
+                            <input type="date">
+                            <input type="date">
+                            <input type="text" placeholder="Search...">
+                            <button class="btn btn-primary">Filter</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Reference</th>
+                                    <th>Description</th>
+                                    <th>Debit</th>
+                                    <th>Credit</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2024-01-15</td>
+                                    <td>TRX-001</td>
+                                    <td>Opening Balance</td>
+                                    <td>$125,000.00</td>
+                                    <td>$0.00</td>
+                                    <td>$125,000.00</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15</td>
+                                    <td>TRX-002</td>
+                                    <td>Rent Collection - Unit 101</td>
+                                    <td>$2,500.00</td>
+                                    <td>$0.00</td>
+                                    <td>$127,500.00</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-14</td>
+                                    <td>TRX-003</td>
+                                    <td>Maintenance Payment</td>
+                                    <td>$0.00</td>
+                                    <td>$450.00</td>
+                                    <td>$127,050.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- SACCO Module -->
+                <div class="module" id="module-sacco">
+                    <div class="module-header">
+                        <h1>SACCO Management</h1>
+                        <div class="module-actions">
+                            <button class="btn btn-primary" onclick="openModal('addMember')">
+                                <i class="fas fa-plus"></i> Add Member
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-tabs">
+                        <button class="tab active" data-tab="sacco-dashboard">Dashboard</button>
+                        <button class="tab" data-tab="sacco-members">Members</button>
+                        <button class="tab" data-tab="sacco-loans">Loans</button>
+                        <button class="tab" data-tab="sacco-savings">Savings</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab-sacco-dashboard">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #4f46e5;">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Total Members</span>
+                                    <span class="stat-value">856</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #10b981;">
+                                    <i class="fas fa-piggy-bank"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Total Savings</span>
+                                    <span class="stat-value">$1,250,000</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #f59e0b;">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Active Loans</span>
+                                    <span class="stat-value">$450,000</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #ef4444;">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Interest Earned</span>
+                                    <span class="stat-value">$85,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-sacco-members">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Member ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Join Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>MEM-001</td>
+                                    <td>James Wilson</td>
+                                    <td>james@email.com</td>
+                                    <td>+1234567890</td>
+                                    <td>2023-01-15</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>MEM-002</td>
+                                    <td>Emily Davis</td>
+                                    <td>emily@email.com</td>
+                                    <td>+1234567891</td>
+                                    <td>2023-02-20</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Property Management Module -->
+                <div class="module" id="module-property-management">
+                    <div class="module-header">
+                        <h1>Property Management</h1>
+                        <div class="module-actions">
+                            <button class="btn btn-primary" onclick="openModal('addProperty')">
+                                <i class="fas fa-plus"></i> Add Property
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-tabs">
+                        <button class="tab active" data-tab="property-dashboard">Dashboard</button>
+                        <button class="tab" data-tab="property-list">Properties</button>
+                        <button class="tab" data-tab="property-tenants">Tenants</button>
+                        <button class="tab" data-tab="property-leases">Leases</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab-property-dashboard">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #4f46e5;">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Total Properties</span>
+                                    <span class="stat-value">156</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #10b981;">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Occupied</span>
+                                    <span class="stat-value">142</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #f59e0b;">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Vacant</span>
+                                    <span class="stat-value">14</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #ef4444;">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Maintenance</span>
+                                    <span class="stat-value">8</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="charts-grid">
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>Property Distribution by Type</h3>
+                                </div>
+                                <div class="chart-body">
+                                    <canvas id="propertyTypeChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>Revenue by Property</h3>
+                                </div>
+                                <div class="chart-body">
+                                    <canvas id="propertyRevenueChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-property-list">
+                        <div class="filter-bar">
+                            <select>
+                                <option>All Types</option>
+                                <option>Apartment</option>
+                                <option>House</option>
+                                <option>Commercial</option>
+                                <option>Office</option>
+                            </select>
+                            <select>
+                                <option>All Status</option>
+                                <option>Occupied</option>
+                                <option>Vacant</option>
+                                <option>Maintenance</option>
+                            </select>
+                            <input type="text" placeholder="Search properties...">
+                            <button class="btn btn-primary">Search</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Property ID</th>
+                                    <th>Name/Address</th>
+                                    <th>Type</th>
+                                    <th>Units</th>
+                                    <th>Occupancy</th>
+                                    <th>Monthly Revenue</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PRP-001</td>
+                                    <td>Downtown Apartments</td>
+                                    <td>Apartment</td>
+                                    <td>24</td>
+                                    <td>22</td>
+                                    <td>$45,000</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PRP-002</td>
+                                    <td>Hillside Villas</td>
+                                    <td>House</td>
+                                    <td>12</td>
+                                    <td>10</td>
+                                    <td>$32,000</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PRP-003</td>
+                                    <td>Business Park Office</td>
+                                    <td>Commercial</td>
+                                    <td>8</td>
+                                    <td>6</td>
+                                    <td>$28,000</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-property-tenants">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tenant ID</th>
+                                    <th>Name</th>
+                                    <th>Property</th>
+                                    <th>Unit</th>
+                                    <th>Lease Start</th>
+                                    <th>Lease End</th>
+                                    <th>Monthly Rent</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>TNT-001</td>
+                                    <td>John Smith</td>
+                                    <td>Downtown Apartments</td>
+                                    <td>Unit 204</td>
+                                    <td>2023-06-01</td>
+                                    <td>2024-05-31</td>
+                                    <td>$1,800</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>TNT-002</td>
+                                    <td>Sarah Johnson</td>
+                                    <td>Hillside Villas</td>
+                                    <td>Villa 12</td>
+                                    <td>2023-08-01</td>
+                                    <td>2024-07-31</td>
+                                    <td>$3,200</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- CRM Module -->
+                <div class="module" id="module-crm">
+                    <div class="module-header">
+                        <h1>CRM - Customer Relationship Management</h1>
+                        <div class="module-actions">
+                            <button class="btn btn-primary" onclick="openModal('addContact')">
+                                <i class="fas fa-plus"></i> Add Contact
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #4f46e5;">
+                                <i class="fas fa-address-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Contacts</span>
+                                <span class="stat-value">2,456</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #10b981;">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Active Clients</span>
+                                <span class="stat-value">1,245</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #f59e0b;">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Open Leads</span>
+                                <span class="stat-value">89</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #ef4444;">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Tasks Due</span>
+                                <span class="stat-value">24</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="crm-grid">
+                        <div class="crm-card">
+                            <h3>Recent Contacts</h3>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Company</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Michael Brown</td>
+                                        <td>Tech Corp</td>
+                                        <td>michael@techcorp.com</td>
+                                        <td>+1234567890</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lisa Anderson</td>
+                                        <td>Business Solutions</td>
+                                        <td>lisa@business.com</td>
+                                        <td>+1234567891</td>
+                                    </tr>
+                                    <tr>
+                                        <td>David Miller</td>
+                                        <td>StartUp Inc</td>
+                                        <td>david@startup.com</td>
+                                        <td>+1234567892</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="crm-card">
+                            <h3>Upcoming Follow-ups</h3>
+                            <div class="followup-list">
+                                <div class="followup-item">
+                                    <div class="followup-date">Today, 2:00 PM</div>
+                                    <div class="followup-info">
+                                        <strong>Call with James Wilson</strong>
+                                        <span>Discuss contract renewal</span>
+                                    </div>
+                                </div>
+                                <div class="followup-item">
+                                    <div class="followup-date">Tomorrow, 10:00 AM</div>
+                                    <div class="followup-info">
+                                        <strong>Meeting with Sarah Johnson</strong>
+                                        <span>New property viewing</span>
+                                    </div>
+                                </div>
+                                <div class="followup-item">
+                                    <div class="followup-date">Jan 17, 3:00 PM</div>
+                                    <div class="followup-info">
+                                        <strong>Email follow-up</strong>
+                                        <span>Send proposal to Tech Corp</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- HR & Payroll Module -->
+                <div class="module" id="module-hr-payroll">
+                    <div class="module-header">
+                        <h1>HR & Payroll</h1>
+                        <div class="module-actions">
+                            <button class="btn btn-primary" onclick="openModal('addEmployee')">
+                                <i class="fas fa-plus"></i> Add Employee
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-tabs">
+                        <button class="tab active" data-tab="hr-dashboard">Dashboard</button>
+                        <button class="tab" data-tab="hr-employees">Employees</button>
+                        <button class="tab" data-tab="hr-payroll">Payroll</button>
+                        <button class="tab" data-tab="hr-attendance">Attendance</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab-hr-dashboard">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #4f46e5;">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Total Employees</span>
+                                    <span class="stat-value">48</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #10b981;">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Present Today</span>
+                                    <span class="stat-value">42</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #f59e0b;">
+                                    <i class="fas fa-user-clock"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">On Leave</span>
+                                    <span class="stat-value">4</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: #ef4444;">
+                                    <i class="fas fa-user-times"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Absent</span>
+                                    <span class="stat-value">2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-hr-employees">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>EMP-001</td>
+                                    <td>Robert Chen</td>
+                                    <td>Property Management</td>
+                                    <td>Property Manager</td>
+                                    <td>robert@smfinancial.com</td>
+                                    <td>+1234567890</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>EMP-002</td>
+                                    <td>Jennifer Lee</td>
+                                    <td>Finance</td>
+                                    <td>Accountant</td>
+                                    <td>jennifer@smfinancial.com</td>
+                                    <td>+1234567891</td>
+                                    <td><span class="status active">Active</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Inventory Module -->
+                <div class="module" id="module-inventory">
+                    <div class="module-header">
+                        <h1>Inventory Management</h1>
+                        <div class="module-actions">
+                            <button class="btn btn-primary" onclick="openModal('addItem')">
+                                <i class="fas fa-plus"></i> Add Item
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #4f46e5;">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Items</span>
+                                <span class="stat-value">1,245</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #10b981;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">In Stock</span>
+                                <span class="stat-value">1,120</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #f59e0b;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Low Stock</span>
+                                <span class="stat-value">85</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #ef4444;">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Out of Stock</span>
+                                <span class="stat-value">40</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Item Code</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total Value</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ITM-001</td>
+                                <td>Office Chairs</td>
+                                <td>Furniture</td>
+                                <td>50</td>
+                                <td>$250.00</td>
+                                <td>$12,500.00</td>
+                                <td><span class="status active">In Stock</span></td>
+                                <td>
+                                    <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ITM-002</td>
+                                <td>Cleaning Supplies</td>
+                                <td>Maintenance</td>
+                                <td>5</td>
+                                <td>$50.00</td>
+                                <td>$250.00</td>
+                                <td><span class="status warning">Low Stock</span></td>
+                                <td>
+                                    <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Procurement Module -->
+                <div class="module" id="module-procurement">
+                    <div class="module-header">
+                        <h1>Procurement Management</h1>
+                        <div class="module-actions">
+                            <button class="btn btn-primary" onclick="openModal('createPurchaseOrder')">
+                                <i class="fas fa-plus"></i> Create PO
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #4f46e5;">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Orders</span>
+                                <span class="stat-value">156</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #f59e0b;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Pending Orders</span>
+                                <span class="stat-value">12</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #10b981;">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Completed</span>
+                                <span class="stat-value">134</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #ef4444;">
+                                <i class="fas fa-times"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Cancelled</span>
+                                <span class="stat-value">10</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>PO Number</th>
+                                <th>Supplier</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>PO-2024-001</td>
+                                <td>Office Supplies Co</td>
+                                <td>2024-01-10</td>
+                                <td>5</td>
+                                <td>$2,500.00</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>PO-2024-002</td>
+                                <td>Maintenance Experts</td>
+                                <td>2024-01-08</td>
+                                <td>3</td>
+                                <td>$1,200.00</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td>
+                                    <button class="icon-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Documents Module -->
+                <div class="module" id="module-documents">
+                    <div class="module-header">
+                        <h1>Document Management</h1>
+                        <div class="module-actions">
+                            <button class="btn btn-primary" onclick="openModal('uploadDocument')">
+                                <i class="fas fa-upload"></i> Upload
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="document-categories">
+                        <div class="category-card">
+                            <i class="fas fa-file-contract"></i>
+                            <span>Contracts</span>
+                            <span class="count">245</span>
+                        </div>
+                        <div class="category-card">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Invoices</span>
+                            <span class="count">1,256</span>
+                        </div>
+                        <div class="category-card">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Reports</span>
+                            <span class="count">89</span>
+                        </div>
+                        <div class="category-card">
+                            <i class="fas fa-file-image"></i>
+                            <span>Property Docs</span>
+                            <span class="count">456</span>
+                        </div>
+                        <div class="category-card">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>HR Documents</span>
+                            <span class="count">178</span>
+                        </div>
+                        <div class="category-card">
+                            <i class="fas fa-folder"></i>
+                            <span>Other</span>
+                            <span class="count">67</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reports Module -->
+                <div class="module" id="module-reports">
+                    <div class="module-header">
+                        <h1>Reports</h1>
+                        <div class="module-actions">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-download"></i> Export All
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <i class="fas fa-chart-pie"></i>
+                            <h3>Financial Summary</h3>
+                            <p>Revenue, expenses, and profit reports</p>
+                            <button class="btn btn-secondary">Generate</button>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-building"></i>
+                            <h3>Property Report</h3>
+                            <p>Occupancy, rent collection, and property performance</p>
+                            <button class="btn btn-secondary">Generate</button>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Tenant Report</h3>
+                            <p>Tenant list, lease expiry, and payment status</p>
+                            <button class="btn btn-secondary">Generate</button>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <h3>Invoice Report</h3>
+                            <p>Invoicing, payments, and aging analysis</p>
+                            <button class="btn btn-secondary">Generate</button>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-user-tie"></i>
+                            <h3>Payroll Report</h3>
+                            <p>Employee salaries, deductions, and benefits</p>
+                            <button class="btn btn-secondary">Generate</button>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-warehouse"></i>
+                            <h3>Inventory Report</h3>
+                            <p>Stock levels, usage, and valuation</p>
+                            <button class="btn btn-secondary">Generate</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Settings Module -->
+                <div class="module" id="module-settings">
+                    <div class="module-header">
+                        <h1>Settings</h1>
+                    </div>
+                    
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>General Settings</h3>
+                            <div class="form-group">
+                                <label>Company Name</label>
+                                <input type="text" value="SMFinancial">
+                            </div>
+                            <div class="form-group">
+                                <label>Currency</label>
+                                <select>
+                                    <option>USD - US Dollar</option>
+                                    <option>EUR - Euro</option>
+                                    <option>GBP - British Pound</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Timezone</label>
+                                <select>
+                                    <option>UTC</option>
+                                    <option>America/New_York</option>
+                                    <option>Europe/London</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3>Notification Settings</h3>
+                            <div class="form-group checkbox">
+                                <input type="checkbox" checked>
+                                <label>Email notifications for new invoices</label>
+                            </div>
+                            <div class="form-group checkbox">
+                                <input type="checkbox" checked>
+                                <label>Email notifications for payment received</label>
+                            </div>
+                            <div class="form-group checkbox">
+                                <input type="checkbox" checked>
+                                <label>Email notifications for lease expiry</label>
+                            </div>
+                            <div class="form-group checkbox">
+                                <input type="checkbox">
+                                <label>SMS notifications</label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3>Security Settings</h3>
+                            <div class="form-group checkbox">
+                                <input type="checkbox" checked>
+                                <label>Two-factor authentication</label>
+                            </div>
+                            <div class="form-group checkbox">
+                                <input type="checkbox" checked>
+                                <label>Session timeout</label>
+                            </div>
+                            <div class="form-group">
+                                <label>Session Timeout (minutes)</label>
+                                <input type="number" value="30">
+                            </div>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3>Backup Settings</h3>
+                            <div class="form-group checkbox">
+                                <input type="checkbox" checked>
+                                <label>Automatic daily backup</label>
+                            </div>
+                            <button class="btn btn-secondary">Backup Now</button>
+                            <button class="btn btn-secondary">View Backups</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Placeholder for other modules -->
+                <div class="module" id="module-billing">
+                    <div class="module-header">
+                        <h1>Billing & Accounting</h1>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h2>Billing & Accounting Module</h2>
+                        <p>This module handles invoicing, billing cycles, and accounting operations.</p>
+                    </div>
+                </div>
+                
+                <div class="module" id="module-property-letting">
+                    <div class="module-header">
+                        <h1>Property Letting</h1>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-home"></i>
+                        <h2>Property Letting Module</h2>
+                        <p>This module manages short-term and long-term property rentals.</p>
+                    </div>
+                </div>
+                
+                <div class="module" id="module-vacation-rental">
+                    <div class="module-header">
+                        <h1>Vacation Rental</h1>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-hotel"></i>
+                        <h2>Vacation Rental Module</h2>
+                        <p>This module manages vacation properties and short-term rentals.</p>
+                    </div>
+                </div>
+                
+                <div class="module" id="module-property-sales">
+                    <div class="module-header">
+                        <h1>Property Sales</h1>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-sign-hanging"></i>
+                        <h2>Property Sales Module</h2>
+                        <p>This module handles property sales and transactions.</p>
+                    </div>
+                </div>
+                
+                <div class="module" id="module-facility-management">
+                    <div class="module-header">
+                        <h1>Facility Management</h1>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-tools"></i>
+                        <h2>Facility Management Module</h2>
+                        <p>This module manages facility maintenance and operations.</p>
+                    </div>
+                </div>
+                
+                <div class="module" id="module-construction">
+                    <div class="module-header">
+                        <h1>Construction Management</h1>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-hard-hat"></i>
+                        <h2>Construction Management Module</h2>
+                        <p>This module tracks construction projects and progress.</p>
+                    </div>
+                </div>
+                
+                <div class="module" id="module-asset-valuation">
+                    <div class="module-header">
+                        <h1>Asset Valuation</h1>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-landmark"></i>
+                        <h2>Asset Valuation Module</h2>
+                        <p>This module manages asset valuation and depreciation.</p>
+                    </div>
+                </div>
+                
+                <div class="module" id="module-commissions">
+                    <div class="module-header">
+                        <h1>Sales Commissions</h1>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-percentage"></i>
+                        <h2>Sales Commissions Module</h2>
+                        <p>This module tracks and manages sales commissions.</p>
+                    </div>
+                </div>
+                
+                <div class="module" id="module-incidents">
+                    <div class="module-header">
+                        <h1>Incident & Legal</h1>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h2>Incident & Legal Module</h2>
+                        <p>This module manages incidents and legal matters.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modalTitle">Modal Title</h2>
+                <button class="modal-close" onclick="closeAllModals()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic modal content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAllModals()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveModalData()">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notifications Panel -->
+    <div class="notifications-panel" id="notificationsPanel">
+        <div class="notifications-header">
+            <h3>Notifications</h3>
+            <button onclick="closeNotifications()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notifications-list">
+            <div class="notification-item unread">
+                <i class="fas fa-bell"></i>
+                <div class="notification-content">
+                    <p>New lease agreement signed</p>
+                    <span>2 minutes ago</span>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <i class="fas fa-exclamation-circle"></i>
+                <div class="notification-content">
+                    <p>Maintenance request #1245 pending</p>
+                    <span>15 minutes ago</span>
+                </div>
+            </div>
+            <div class="notification-item">
+                <i class="fas fa-check-circle"></i>
+                <div class="notification-content">
+                    <p>Invoice #INV-2024-0156 paid</p>
+                    <span>1 hour ago</span>
+                </div>
+            </div>
+            <div class="notification-item">
+                <i class="fas fa-user-plus"></i>
+                <div class="notification-content">
+                    <p>New tenant registered</p>
+                    <span>2 hours ago</span>
+                </div>
+            </div>
+            <div class="notification-item">
+                <i class="fas fa-file-alt"></i>
+                <div class="notification-content">
+                    <p>Monthly report ready</p>
+                    <span>3 hours ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/app.js"></script>
+    
+    <!-- Register Service Worker for PWA -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('sw.js')
+                    .then(function(registration) {
+                        console.log('Service Worker registered successfully:', registration);
+                    })
+                    .catch(function(err) {
+                        console.log('Service Worker registration failed:', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
